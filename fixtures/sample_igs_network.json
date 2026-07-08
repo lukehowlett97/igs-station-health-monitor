@@ -1,0 +1,56 @@
+{
+  "BRUX00BEL": {
+    "CountryOrRegion": "BEL",
+    "Latitude": "50.798",
+    "Longitude": "4.359",
+    "Height": "155.0",
+    "Receiver": {
+      "Name": "SEPT POLARX5TR",
+      "SatelliteSystem": "GPS+GLO+GAL+BDS"
+    },
+    "Antenna": {
+      "Name": "JAVRINGANT_DM"
+    },
+    "LastData": "2026-04-16",
+    "RealTime": {
+      "BRUX00BEL0": {
+        "GPS": "1019,1077"
+      }
+    },
+    "Product": {
+      "Ultra": {
+        "jgx": "2026-04-16"
+      }
+    }
+  },
+  "MATE00ITA": {
+    "CountryOrRegion": "ITA",
+    "Latitude": "40.649",
+    "Longitude": "16.704",
+    "Height": "535.0",
+    "Receiver": {
+      "Name": "LEICA GR30",
+      "SatelliteSystem": "GPS+GLO+GAL"
+    },
+    "Antenna": {
+      "Name": "LEIAR20"
+    },
+    "LastData": "2026-04-10",
+    "RealTime": {},
+    "Product": {
+      "Rapid": {
+        "jgx": "2026-04-08"
+      }
+    }
+  },
+  "MISS00USA": {
+    "CountryOrRegion": "USA",
+    "Latitude": "39.0",
+    "Longitude": "-77.0",
+    "Receiver": {},
+    "Antenna": {},
+    "LastData": "",
+    "RealTime": {},
+    "Product": {}
+  }
+}

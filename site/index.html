@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IGS Station Health Monitor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Static observability demo</p>
+        <h1>IGS Station Health Monitor</h1>
+        <p class="lede">A static metadata/freshness dashboard built from public IGS station metadata.</p>
+      </div>
+      <nav class="links" aria-label="Project links">
+        <a href="https://github.com/lukehowlett97/rnx_tool">GitHub</a>
+        <a href="https://igs-health.techlett.xyz">Live demo</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="proof">
+        <h2>This demo proves</h2>
+        <ul>
+          <li>Public technical data ingestion</li>
+          <li>Data quality checks</li>
+          <li>Station health classification</li>
+          <li>Static dashboard generation</li>
+          <li>Deployable observability surface</li>
+        </ul>
+      </section>
+
+      <section class="summary" aria-label="Summary">
+        <article class="metric">
+          <span>Total stations</span>
+          <strong id="totalStations">-</strong>
+        </article>
+        <article class="metric metric--ok">
+          <span>Healthy</span>
+          <strong id="healthyStations">-</strong>
+        </article>
+        <article class="metric metric--warn">
+          <span>Stale</span>
+          <strong id="staleStations">-</strong>
+        </article>
+        <article class="metric metric--bad">
+          <span>Missing/anomaly</span>
+          <strong id="problemStations">-</strong>
+        </article>
+        <article class="metric">
+          <span>Source age</span>
+          <strong id="sourceAge">-</strong>
+        </article>
+      </section>
+
+      <section class="meta" aria-label="Dataset metadata">
+        <div>
+          <span>Generated</span>
+          <strong id="generatedAt">-</strong>
+        </div>
+        <div>
+          <span>Network latest data</span>
+          <strong id="networkLatest">-</strong>
+        </div>
+        <div>
+          <span>Source</span>
+          <strong id="sourceType">-</strong>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Station filters">
+        <label>
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Station, country, receiver, flag" />
+        </label>
+        <label>
+          <span>Status</span>
+          <select id="statusFilter">
+            <option value="all">All</option>
+            <option value="healthy">Healthy</option>
+            <option value="stale">Stale</option>
+            <option value="missing">Missing</option>
+            <option value="anomaly">Anomaly</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="table-wrap" aria-label="Station health table">
+        <table>
+          <thead>
+            <tr>
+              <th><button data-sort="station_id">Station</button></th>
+              <th><button data-sort="country_or_region">Region</button></th>
+              <th><button data-sort="last_data">Latest data</button></th>
+              <th><button data-sort="data_age_days">Age</button></th>
+              <th><button data-sort="status">Status</button></th>
+              <th>Flags</th>
+              <th><button data-sort="has_realtime">RT</button></th>
+              <th>Receiver</th>
+              <th>Antenna</th>
+            </tr>
+          </thead>
+          <tbody id="stationRows">
+            <tr>
+              <td colspan="9">Loading station health data...</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

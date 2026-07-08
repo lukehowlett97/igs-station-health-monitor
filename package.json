@@ -1,0 +1,10 @@
+{
+  "name": "igs-station-health-monitor",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Static IGS station metadata freshness dashboard.",
+  "scripts": {
+    "build": "python3 build_static.py"
+  },
+  "license": "MIT"
+}
