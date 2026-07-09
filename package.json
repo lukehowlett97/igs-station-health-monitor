@@ -2,7 +2,7 @@
   "name": "igs-station-health-monitor",
   "version": "1.0.0",
   "private": false,
-  "description": "Static IGS station metadata freshness dashboard.",
+  "description": "Static IGS station health dashboard with metadata fallback and sanitized observation metrics.",
   "scripts": {
     "build": "python3 build_static.py"
   },

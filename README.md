@@ -1,10 +1,10 @@
 # IGS Station Health Monitor
 
-A static metadata/freshness dashboard built from public IGS station metadata.
+A static GNSS observability dashboard built from public IGS station metadata and sanitized observation-derived metrics where available.
 
-Public IGS metadata -> health/freshness classification -> static dashboard -> deployed demo.
+Public IGS metadata -> health/freshness classification -> sanitized observation metrics -> static dashboard -> deployed demo.
 
-This is a small public proof project. Version 1 is metadata/freshness-based: it does not fetch or parse live RINEX observation files yet, and it does not run a database, API, scheduler, or always-on monitoring service. A Python build step reads station metadata, classifies freshness and data quality, writes JSON, and a static dashboard renders that JSON.
+This is a small public proof project. The default fallback is metadata/freshness-based: it does not fetch or publish raw live RINEX observation files, and it does not run a database, API, scheduler, or always-on monitoring service. When local GNSS Observatory/rnx_tool summary artifacts are present, a static exporter reads the already-generated metrics and writes sanitized JSON for richer station health, anomaly, trend, and network views.
 
 - GitHub: <https://github.com/lukehowlett97/igs-station-health-monitor>
 - Live demo: <https://igs-health.techlett.xyz>
@@ -15,6 +15,7 @@ This is a small public proof project. Version 1 is metadata/freshness-based: it 
 - Public technical data ingestion
 - Data quality checks
 - Station health classification
+- Observation-derived KPI export
 - Static dashboard generation
 - Deployable observability surface
 
@@ -50,6 +51,36 @@ The generated file is:
 site/data/station-health.json
 ```
 
+## Export Observation Metrics
+
+If existing GNSS Observatory/rnx_tool summary artifacts are available, export safe static JSON:
+
+```bash
+python3 export_observability_data.py --metrics-dir /path/to/rnx_tool/data/metrics
+```
+
+The exporter reads generated summary files such as:
+
+```text
+station_day_summary.parquet or station_day_summary.csv
+station_summary.parquet or station_summary.csv
+network_day_summary.parquet or network_day_summary.csv
+```
+
+It writes:
+
+```text
+site/data/stations-latest.json
+site/data/stations-summary.json
+site/data/network-history.json
+site/data/network-movers.json
+site/data/station-history/<station>.json
+```
+
+These files contain derived scores, issue flags, trend labels, and summary metrics only. Raw RINEX files, local source datasets, local file paths from observations, secrets, and `.env` files are not included.
+
+If no metrics directory is found, the site remains in metadata-only mode.
+
 ## Build Deployable Site
 
 The VPS deployment repo expects a build command that writes to `dist/`:
@@ -59,6 +90,7 @@ npm run build
 ```
 
 This regenerates `site/data/station-health.json` from the configured metadata source and copies the static site into `dist/`.
+If `OBSERVABILITY_METRICS_DIR` or `GNSS_METRICS_DIR` points at generated rnx_tool metrics, the build also emits the richer observation JSON files before copying to `dist/`.
 
 ## Run Locally
 
@@ -94,6 +126,8 @@ Linking this demo from `cv.techlett.xyz` is a separate proof-pack/navigation cha
 
 ## Health Rules
 
+### Metadata Mode
+
 The monitor uses `LastData` values from the IGS metadata. It computes the latest station data date across the network, then compares each station against that date.
 
 - `healthy`: latest data is within 2 days of the network latest date and key metadata is present.
@@ -102,6 +136,18 @@ The monitor uses `LastData` values from the IGS metadata. It computes the latest
 - `anomaly`: more than 14 days behind, missing coordinates, missing receiver, or missing antenna.
 
 Flags include missing/stale data, no real-time stream, missing receiver, missing antenna, missing coordinates, and lagging product metadata.
+
+### Observation-Metrics Mode
+
+When generated metrics are present, the dashboard uses the Observatory Health Index (OHI) and component scores from the existing GNSS pipeline:
+
+- coverage: epoch completeness and satellite count
+- signal: SNR, pseudorange nulls, and LLI/cycle-slip indicators
+- atmosphere: tropospheric/ionospheric plausibility checks
+- geometry: elevation distribution and constellation visibility
+- validation: pass/warn/fail quality status
+
+The static dashboard then adds degraded/critical counts, biggest movers, newest anomaly, worst station, station detail panels, and network history. This is still static export, not a hosted API.
 
 ## Tests
 

@@ -16,7 +16,8 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 dist/
-site/data/station-health.json
+site/data/*.json
+site/data/station-history/
 
 # Local configuration and secrets
 .env

@@ -11,7 +11,7 @@
       <div>
         <p class="eyebrow">Static observability demo</p>
         <h1>IGS Station Health Monitor</h1>
-        <p class="lede">A static metadata/freshness dashboard built from public IGS station metadata.</p>
+        <p class="lede" id="modeDescription">A static metadata/freshness dashboard built from public IGS station metadata.</p>
       </div>
       <nav class="links" aria-label="Project links">
         <a href="https://github.com/lukehowlett97/rnx_tool">GitHub</a>
@@ -33,7 +33,7 @@
 
       <section class="summary" aria-label="Summary">
         <article class="metric">
-          <span>Total stations</span>
+          <span id="primaryMetricLabel">Total stations</span>
           <strong id="totalStations">-</strong>
         </article>
         <article class="metric metric--ok">
@@ -41,32 +41,60 @@
           <strong id="healthyStations">-</strong>
         </article>
         <article class="metric metric--warn">
-          <span>Stale</span>
-          <strong id="staleStations">-</strong>
+          <span id="warnMetricLabel">Degraded</span>
+          <strong id="degradedStations">-</strong>
         </article>
         <article class="metric metric--bad">
-          <span>Missing/anomaly</span>
-          <strong id="problemStations">-</strong>
+          <span id="badMetricLabel">Critical</span>
+          <strong id="criticalStations">-</strong>
         </article>
         <article class="metric">
-          <span>Source age</span>
-          <strong id="sourceAge">-</strong>
+          <span id="scoreMetricLabel">Average OHI</span>
+          <strong id="averageOhi">-</strong>
         </article>
       </section>
 
       <section class="meta" aria-label="Dataset metadata">
         <div>
+          <span>Mode</span>
+          <strong id="modeBadge">-</strong>
+        </div>
+        <div>
           <span>Generated</span>
           <strong id="generatedAt">-</strong>
         </div>
         <div>
-          <span>Network latest data</span>
+          <span id="latestLabel">Latest data</span>
           <strong id="networkLatest">-</strong>
         </div>
         <div>
           <span>Source</span>
           <strong id="sourceType">-</strong>
         </div>
+      </section>
+
+      <section class="insights" id="observabilityInsights" aria-label="Observation-derived insights" hidden>
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Biggest Movers</h2>
+            <span>1-day health changes</span>
+          </div>
+          <div id="moversList" class="stack-list"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Network History</h2>
+            <span>Average OHI and station counts</span>
+          </div>
+          <div id="networkChart" class="chart" role="img" aria-label="Network health history chart"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Current Focus</h2>
+            <span>Worst station and newest anomaly</span>
+          </div>
+          <div id="focusCards" class="stack-list"></div>
+        </article>
       </section>
 
       <section class="controls" aria-label="Station filters">
@@ -79,6 +107,8 @@
           <select id="statusFilter">
             <option value="all">All</option>
             <option value="healthy">Healthy</option>
+            <option value="degraded">Degraded</option>
+            <option value="critical">Critical</option>
             <option value="stale">Stale</option>
             <option value="missing">Missing</option>
             <option value="anomaly">Anomaly</option>
@@ -92,13 +122,13 @@
             <tr>
               <th><button data-sort="station_id">Station</button></th>
               <th><button data-sort="country_or_region">Region</button></th>
-              <th><button data-sort="last_data">Latest data</button></th>
-              <th><button data-sort="data_age_days">Age</button></th>
+              <th><button data-sort="last_data">Date</button></th>
+              <th><button data-sort="data_age_days">Age/OHI</button></th>
               <th><button data-sort="status">Status</button></th>
               <th>Flags</th>
-              <th><button data-sort="has_realtime">RT</button></th>
-              <th>Receiver</th>
-              <th>Antenna</th>
+              <th><button data-sort="has_realtime">RT/Diagnosis</button></th>
+              <th>Receiver/Action</th>
+              <th>Antenna/Delta</th>
             </tr>
           </thead>
           <tbody id="stationRows">
@@ -109,6 +139,11 @@
         </table>
       </section>
     </main>
+
+    <aside id="stationDrawer" class="drawer" aria-live="polite" aria-label="Station details" hidden>
+      <button id="drawerClose" class="drawer-close" type="button">Close</button>
+      <div id="drawerContent"></div>
+    </aside>
 
     <script src="app.js"></script>
   </body>
