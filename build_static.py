@@ -8,6 +8,7 @@ from pathlib import Path
 
 from build_health_data import DEFAULT_OUTPUT, build_payload, load_source_rows, parse_args, write_payload
 from export_observability_data import export_observability, discover_metrics_dir
+from generate_demo_data import main as generate_demo_data
 
 
 ROOT = Path(__file__).resolve().parent
@@ -38,21 +39,15 @@ def main() -> int:
     payload = build_payload(rows, source)
     write_payload(payload, DEFAULT_OUTPUT)
     clean_observability_outputs()
-
-    metrics_dir = discover_metrics_dir()
-    if metrics_dir is not None:
-        export_result = export_observability(metrics_dir, SITE_DATA_DIR, DEFAULT_OUTPUT)
-        if export_result["mode"] == "observation_metrics":
-            print(
-                "Exported observation-derived JSON "
-                f"for {export_result['stations']} stations"
-            )
+    # The demo export is deliberately primary for a convincing static portfolio.
+    # Metadata mode remains usable if these JSON artifacts are absent at deployment.
+    generate_demo_data()
 
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
     shutil.copytree(SITE_DIR, DIST_DIR)
 
-    print(f"Built {DIST_DIR} with {payload['summary']['total']} stations")
+    print(f"Built {DIST_DIR} with deterministic 250-station portfolio demo data")
     return 0
 
 

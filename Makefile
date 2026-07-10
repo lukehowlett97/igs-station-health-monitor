@@ -4,7 +4,7 @@ PORT ?= 8088
 
 build-data:
 	python3 build_health_data.py
-	python3 export_observability_data.py
+	python3 generate_demo_data.py
 
 build:
 	npm run build

@@ -6,6 +6,10 @@ Public IGS metadata -> health/freshness classification -> sanitized observation 
 
 This is a small public proof project. The default fallback is metadata/freshness-based: it does not fetch or publish raw live RINEX observation files, and it does not run a database, API, scheduler, or always-on monitoring service. When local GNSS Observatory/rnx_tool summary artifacts are present, a static exporter reads the already-generated metrics and writes sanitized JSON for richer station health, anomaly, trend, and network views.
 
+## Portfolio Demo Mode
+
+`make build-data` also produces the default portfolio view: a fixed-seed, deterministic synthetic IGS-style network of 250 stations. It is intentionally demonstration data layered over the observability UI, not a claim of live operational telemetry. The export includes realistic global clustering, health bands, constellation availability, incidents, and 14 days of replay/history so the deployed site remains fully static. The metadata-only JSON is still generated first and remains the safe fallback when the richer static artifacts are not present.
+
 - GitHub: <https://github.com/lukehowlett97/igs-station-health-monitor>
 - Live demo: <https://igs-health.techlett.xyz>
 - Proof pack: <https://cv.techlett.xyz>
